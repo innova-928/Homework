@@ -13,11 +13,11 @@ enter $0, $0
 # Convert arg1 and arg2 to int by atol
 
   movq %r13, %rdi
-  call atoi
+  call atol
   movq %rax, %r13
 
   movq %r14, %rdi
-  call atoi
+  call atol
   movq %rax, %r14
 
 # Convert the operation
@@ -27,10 +27,10 @@ enter $0, $0
   cmp $'+', %r15
   je add
 
-  cmp $'-', %r15
+  cmp $45, %r15
   je sub
 
-  cmp $'*', %r15
+  cmp $42, %r15
   je mul
 
   cmp $'/', %r15
@@ -52,7 +52,7 @@ sub:
   subq %r14, %r13
   jmp print
 
-mul:
+mul:	
   imulq %r14, %r13
   jmp print
 
